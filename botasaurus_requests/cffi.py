@@ -202,8 +202,10 @@ class Library:
 
     def start_server(self):
         # launch the server
-        ref: GoString = gostring(str(self.PORT))
-        self.library.StartServer(ref)
+        # StartServer reads the port in a goroutine after it returns, so the string
+        # must outlive this call: keep a reference for the life of the server
+        self._port_ref: GoString = gostring(str(self.PORT))
+        self.library.StartServer(self._port_ref)
 
     def stop_server(self):
         # destroy the server
